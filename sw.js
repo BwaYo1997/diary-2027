@@ -1,5 +1,5 @@
 /* 인터넷이 없어도 열리게 한다. 기록은 여기에 담기지 않는다. */
-const V='diary-e1aa28e573',F='diary-fonts',SHELL=['./','index.html','cal.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
+const V='diary-4365c7780d',F='diary-fonts',SHELL=['./','index.html','cal.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('diary-')&&x!==V&&x!==F).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
